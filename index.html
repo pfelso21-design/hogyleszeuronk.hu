@@ -3,140 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hol az euró? — Maastrichti Konvergencia Barométer</title>
+  <title>Hogy lesz eurónk? — Maastrichti Konvergencia Barométer</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
   <!-- Fejléc / Hero szekció -->
-  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-10">
+  <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
           <span class="inline-block w-3 h-3 rounded-full bg-blue-500"></span>
-          Hol az euró?
+          Hogy lesz eurónk?
         </h1>
         <p class="text-xs text-slate-400 mt-0.5">Magyarország konvergencia-mutatói a hivatalos maastrichti feltételek tükrében</p>
       </div>
       <div id="status-badge" class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700/60 w-fit">
-        <!-- JS tölti be az állapotot -->
+        <span class="text-xs text-slate-400">Betöltés...</span>
       </div>
     </div>
   </header>
 
   <!-- Fő tartalom -->
-  <main class="max-w-5xl mx-auto px-4 py-8">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-lg font-semibold text-slate-200">A kritériumok aktuális állása</h2>
-      <span id="last-updated" class="text-xs text-slate-400"></span>
-    </div>
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-10">
 
-    <!-- Kártyák rácsa -->
-    <div id="criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- A JavaScript generálja a kártyákat -->
-    </div>
+    <!-- 1. Szekció: Aktuális kártyák -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-lg font-semibold text-slate-200">A kritériumok aktuális állása</h2>
+        <span id="last-updated" class="text-xs text-slate-400"></span>
+      </div>
+
+      <div id="criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS generálja -->
+      </div>
+    </section>
+
+    <!-- 2. Szekció: Interaktív idősor grafikon -->
+    <section class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-100">Idősorok (elmúlt 3 év)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Válassz mutatót a trend és a célérték összehasonlításához</p>
+        </div>
+        <div id="chart-tabs" class="flex flex-wrap gap-2">
+          <!-- JS generálja a gombokat -->
+        </div>
+      </div>
+
+      <div class="relative h-72 w-full">
+        <canvas id="trendChart"></canvas>
+      </div>
+      <p id="chart-note" class="text-[11px] text-slate-500 mt-3">
+        A szaggatott vonal a vonatkozó maastrichti célértéket jelöli (ahol van fix vagy becsült határérték).
+      </p>
+    </section>
 
     <!-- Módszertani lábléc -->
-    <div class="mt-12 p-5 rounded-xl border border-slate-800 bg-slate-900/30 text-xs text-slate-400 space-y-2">
+    <footer class="p-5 rounded-xl border border-slate-800 bg-slate-900/30 text-xs text-slate-400 space-y-2">
       <p class="font-medium text-slate-300">Módszertani megjegyzés:</p>
       <p>A maastrichti konvergenciakritériumokat az Európai Unió Működéséről Szóló Szerződés (EUMSZ) 140. cikke rögzíti. A célértékek nem kőbe vésett fix számok, hanem az uniós tagállamok legkedvezőbb adatainak mozgóátlagai alapján számítódnak.</p>
-    </div>
+    </footer>
+
   </main>
 
-  <!-- Logika és Adatfeldolgozás -->
   <script>
-    // Élesben ide egy fetch('data.json') kerülhet
-    const rawData = {
-      "last_updated": "2026. október",
-      "summary": { "fulfilled_count": 0, "total_count": 5 },
-      "criteria": [
-        {
-          "id": "inflation",
-          "name": "Árstabilitás (HICP)",
-          "target_display": "≤ 3,2%",
-          "current_display": "3,8%",
-          "status": "warning",
-          "status_label": "Közel a célhoz",
-          "source": "Eurostat / KSH",
-          "description": "Legfeljebb 1,5%-ponttal lehet a 3 legalacsonyabb árstabilitású EU-tagállam felett."
-        },
-        {
-          "id": "deficit",
-          "name": "Költségvetési hiány",
-          "target_display": "≤ 3,0%",
-          "current_display": "-4,1%",
-          "status": "fail",
-          "status_label": "Nem teljesül",
-          "source": "Pénzügyminisztérium / KSH",
-          "description": "A GDP-arányos hiány nem lépheti át a 3,0%-os küszöböt."
-        },
-        {
-          "id": "debt",
-          "name": "Államadósság",
-          "target_display": "≤ 60% (vagy csökkenő)",
-          "current_display": "73,2%",
-          "status": "fail",
-          "status_label": "Nem teljesül",
-          "source": "MNB / Eurostat",
-          "description": "A bruttó konszolidált adósság vagy 60% alatt kell legyen, vagy egyértelműen közelítenie kell hozzá."
-        },
-        {
-          "id": "interest",
-          "name": "Hosszú távú kamat",
-          "target_display": "≤ 5,4%",
-          "current_display": "6,2%",
-          "status": "fail",
-          "status_label": "Nem teljesül",
-          "source": "ÁKK (10 éves hozam)",
-          "description": "Max. 2,0%-ponttal haladhatja meg a 3 legárstabilabb ország referenciahozamát."
-        },
-        {
-          "id": "erm2",
-          "name": "Árfolyam-stabilitás",
-          "target_display": "2 év tagság",
-          "current_display": "Nem tag",
-          "status": "fail",
-          "status_label": "Nincs belépés",
-          "source": "EKB / MNB",
-          "description": "Legalább két évig szükséges tartózkodni az ERM-II sávban leértékelés nélkül."
-        }
-      ]
+    let chartInstance = null;
+    let historyData = null;
+
+    const statusStyles = {
+      success: { border: 'border-emerald-500/30', badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
+      warning: { border: 'border-amber-500/30', badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
+      fail: { border: 'border-rose-500/30', badge: 'bg-rose-500/10 text-rose-400 border-rose-500/20' }
     };
 
     function renderDashboard(data) {
       document.getElementById('last-updated').textContent = `Frissítve: ${data.last_updated}`;
 
-      // Fejléc összesítő jelvény
       const statusBadge = document.getElementById('status-badge');
       statusBadge.innerHTML = `
         <span class="text-xs uppercase font-semibold text-slate-400">Teljesített:</span>
         <span class="text-sm font-bold text-amber-400">${data.summary.fulfilled_count} / ${data.summary.total_count}</span>
       `;
 
-      // Kártyák megjelenítése
       const grid = document.getElementById('criteria-grid');
       grid.innerHTML = '';
-
-      const statusStyles = {
-        success: { border: 'border-emerald-500/30', badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
-        warning: { border: 'border-amber-500/30', badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
-        fail: { border: 'border-rose-500/30', badge: 'bg-rose-500/10 text-rose-400 border-rose-500/20' }
-      };
 
       data.criteria.forEach(item => {
         const style = statusStyles[item.status] || statusStyles.fail;
         const card = document.createElement('div');
         card.className = `p-5 rounded-2xl bg-slate-900 border ${style.border} flex flex-col justify-between shadow-lg`;
 
+        const sourceHtml = item.source_url
+          ? `<a href="${item.source_url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 underline decoration-slate-700 underline-offset-2 transition">${item.source} ↗</a>`
+          : `<span>${item.source}</span>`;
+
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <h3 class="font-semibold text-slate-100 text-sm leading-snug">${item.name}</h3>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${style.badge}">
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border shrink-0 ${style.badge}">
                 ${item.status_label}
               </span>
             </div>
-            
+
             <div class="grid grid-cols-2 gap-2 my-4 p-3 rounded-xl bg-slate-950/60 border border-slate-800">
               <div>
                 <p class="text-[11px] text-slate-400 uppercase">Magyar adat</p>
@@ -152,14 +123,131 @@
           </div>
 
           <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-            <span>Forrás: ${item.source}</span>
+            <span>Forrás: ${sourceHtml}</span>
           </div>
         `;
         grid.appendChild(card);
       });
+
+      if (data.history) {
+        historyData = data.history;
+        setupChartTabs();
+        renderChart('inflation');
+      }
     }
 
-    renderDashboard(rawData);
+    function setupChartTabs() {
+      const tabsContainer = document.getElementById('chart-tabs');
+      const tabDefs = [
+        { key: 'inflation', label: 'Infláció' },
+        { key: 'debt', label: 'Államadósság' },
+        { key: 'deficit', label: 'Hiány' },
+        { key: 'eurhuf', label: 'EUR/HUF' }
+      ];
+
+      tabsContainer.innerHTML = '';
+      tabDefs.forEach(tab => {
+        if (!historyData[tab.key]) return;
+        const btn = document.createElement('button');
+        btn.dataset.key = tab.key;
+        btn.textContent = tab.label;
+        btn.className = 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer';
+        btn.addEventListener('click', () => renderChart(tab.key));
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function renderChart(key) {
+      const series = historyData[key];
+      if (!series) return;
+
+      document.querySelectorAll('.chart-tab').forEach(btn => {
+        const active = btn.dataset.key === key;
+        btn.className = active
+          ? 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer bg-blue-600 text-white border-blue-500'
+          : 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer bg-slate-800/70 text-slate-300 border-slate-700 hover:bg-slate-800';
+      });
+
+      const datasets = [
+        {
+          label: series.label,
+          data: series.values,
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59, 130, 246, 0.12)',
+          borderWidth: 2.5,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          pointBackgroundColor: '#3b82f6'
+        }
+      ];
+
+      if (series.target !== null && series.target !== undefined) {
+        datasets.push({
+          label: series.target_label || 'Célérték',
+          data: Array(historyData.labels.length).fill(series.target),
+          borderColor: '#f59e0b',
+          borderWidth: 2,
+          borderDash: [6, 6],
+          pointRadius: 0,
+          fill: false
+        });
+      }
+
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: historyData.labels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: '#cbd5e1', font: { size: 12 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${String(ctx.parsed.y).replace('.', ',')}${series.unit || ''}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#94a3b8', font: { size: 11 } },
+              grid: { color: 'rgba(51, 65, 85, 0.4)' }
+            },
+            y: {
+              ticks: {
+                color: '#94a3b8',
+                font: { size: 11 },
+                callback: (val) => `${String(val).replace('.', ',')}${series.unit || ''}`
+              },
+              grid: { color: 'rgba(51, 65, 85, 0.4)' }
+            }
+          }
+        }
+      });
+    }
+
+    fetch('data.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Nem sikerült betölteni a data.json fájlt.');
+        return res.json();
+      })
+      .then(renderDashboard)
+      .catch(err => {
+        document.getElementById('criteria-grid').innerHTML =
+          `<div class="col-span-full p-5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-sm">Hiba az adatok betöltésekor: ${err.message}</div>`;
+      });
   </script>
 </body>
 </html>
