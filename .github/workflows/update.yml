@@ -1,0 +1,38 @@
+name: Adatok automatikus frissitese
+
+on:
+  schedule:
+    # Minden honap 1-jen es 15-en, magyar ido szerint kb. reggel 7 orakor (UTC 06:00)
+    - cron: "0 6 1,15 * *"
+  workflow_dispatch: # Lehetove teszi a kezi inditast is egy gombnyomassal
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository lekerese
+        uses: actions/checkout@v4
+
+      - name: Python beallitasa
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: update_data.py futtatasa
+        run: python update_data.py
+
+      - name: Frissitett data.json mentese (commit & push)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --staged --quiet; then
+            echo "Nincs valtozas a data.json fajlban."
+          else
+            git commit -m "Automatikus adatfrissites (Eurostat)"
+            git push
+          fi
