@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hol az euró? — Maastrichti Konvergencia Barométer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Fejléc / Hero szekció -->
+  <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-full bg-blue-500"></span>
+          Hol az euró?
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">Magyarország konvergencia-mutatói a hivatalos maastrichti feltételek tükrében</p>
+      </div>
+      <div id="status-badge" class="flex items-center gap-3 bg-slate-800/80 px-4 py-2 rounded-xl border border-slate-700/60 w-fit">
+        <!-- JS tölti be az állapotot -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Fő tartalom -->
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-lg font-semibold text-slate-200">A kritériumok aktuális állása</h2>
+      <span id="last-updated" class="text-xs text-slate-400"></span>
+    </div>
+
+    <!-- Kártyák rácsa -->
+    <div id="criteria-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- A JavaScript generálja a kártyákat -->
+    </div>
+
+    <!-- Módszertani lábléc -->
+    <div class="mt-12 p-5 rounded-xl border border-slate-800 bg-slate-900/30 text-xs text-slate-400 space-y-2">
+      <p class="font-medium text-slate-300">Módszertani megjegyzés:</p>
+      <p>A maastrichti konvergenciakritériumokat az Európai Unió Működéséről Szóló Szerződés (EUMSZ) 140. cikke rögzíti. A célértékek nem kőbe vésett fix számok, hanem az uniós tagállamok legkedvezőbb adatainak mozgóátlagai alapján számítódnak.</p>
+    </div>
+  </main>
+
+  <!-- Logika és Adatfeldolgozás -->
+  <script>
+    // Élesben ide egy fetch('data.json') kerülhet
+    const rawData = {
+      "last_updated": "2026. október",
+      "summary": { "fulfilled_count": 0, "total_count": 5 },
+      "criteria": [
+        {
+          "id": "inflation",
+          "name": "Árstabilitás (HICP)",
+          "target_display": "≤ 3,2%",
+          "current_display": "3,8%",
+          "status": "warning",
+          "status_label": "Közel a célhoz",
+          "source": "Eurostat / KSH",
+          "description": "Legfeljebb 1,5%-ponttal lehet a 3 legalacsonyabb árstabilitású EU-tagállam felett."
+        },
+        {
+          "id": "deficit",
+          "name": "Költségvetési hiány",
+          "target_display": "≤ 3,0%",
+          "current_display": "-4,1%",
+          "status": "fail",
+          "status_label": "Nem teljesül",
+          "source": "Pénzügyminisztérium / KSH",
+          "description": "A GDP-arányos hiány nem lépheti át a 3,0%-os küszöböt."
+        },
+        {
+          "id": "debt",
+          "name": "Államadósság",
+          "target_display": "≤ 60% (vagy csökkenő)",
+          "current_display": "73,2%",
+          "status": "fail",
+          "status_label": "Nem teljesül",
+          "source": "MNB / Eurostat",
+          "description": "A bruttó konszolidált adósság vagy 60% alatt kell legyen, vagy egyértelműen közelítenie kell hozzá."
+        },
+        {
+          "id": "interest",
+          "name": "Hosszú távú kamat",
+          "target_display": "≤ 5,4%",
+          "current_display": "6,2%",
+          "status": "fail",
+          "status_label": "Nem teljesül",
+          "source": "ÁKK (10 éves hozam)",
+          "description": "Max. 2,0%-ponttal haladhatja meg a 3 legárstabilabb ország referenciahozamát."
+        },
+        {
+          "id": "erm2",
+          "name": "Árfolyam-stabilitás",
+          "target_display": "2 év tagság",
+          "current_display": "Nem tag",
+          "status": "fail",
+          "status_label": "Nincs belépés",
+          "source": "EKB / MNB",
+          "description": "Legalább két évig szükséges tartózkodni az ERM-II sávban leértékelés nélkül."
+        }
+      ]
+    };
+
+    function renderDashboard(data) {
+      document.getElementById('last-updated').textContent = `Frissítve: ${data.last_updated}`;
+
+      // Fejléc összesítő jelvény
+      const statusBadge = document.getElementById('status-badge');
+      statusBadge.innerHTML = `
+        <span class="text-xs uppercase font-semibold text-slate-400">Teljesített:</span>
+        <span class="text-sm font-bold text-amber-400">${data.summary.fulfilled_count} / ${data.summary.total_count}</span>
+      `;
+
+      // Kártyák megjelenítése
+      const grid = document.getElementById('criteria-grid');
+      grid.innerHTML = '';
+
+      const statusStyles = {
+        success: { border: 'border-emerald-500/30', badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
+        warning: { border: 'border-amber-500/30', badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
+        fail: { border: 'border-rose-500/30', badge: 'bg-rose-500/10 text-rose-400 border-rose-500/20' }
+      };
+
+      data.criteria.forEach(item => {
+        const style = statusStyles[item.status] || statusStyles.fail;
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-2xl bg-slate-900 border ${style.border} flex flex-col justify-between shadow-lg`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-semibold text-slate-100 text-sm leading-snug">${item.name}</h3>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${style.badge}">
+                ${item.status_label}
+              </span>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-2 my-4 p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+              <div>
+                <p class="text-[11px] text-slate-400 uppercase">Magyar adat</p>
+                <p class="text-lg font-bold text-slate-100">${item.current_display}</p>
+              </div>
+              <div class="border-l border-slate-800 pl-3">
+                <p class="text-[11px] text-slate-400 uppercase">Előírás</p>
+                <p class="text-lg font-semibold text-slate-400">${item.target_display}</p>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">${item.description}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+            <span>Forrás: ${item.source}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    renderDashboard(rawData);
+  </script>
+</body>
+</html>
