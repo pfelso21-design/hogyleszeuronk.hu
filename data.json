@@ -75,5 +75,36 @@
       "source_url": "https://www.ecb.europa.eu/euro/changeover/html/index.hu.html",
       "description": "Legalább két évig tartózkodás az ERM-II árfolyam-mechanizmusban komoly piaci feszültségek és a középárfolyam leértékelése nélkül."
     }
-  ]
+  ],
+  "history": {
+    "labels": ["2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4"],
+    "inflation": {
+      "label": "HICP infláció (%)",
+      "unit": "%",
+      "target": 3.2,
+      "target_label": "Maastrichti becsült referencia (≤ 3,2%)",
+      "values": [3.7, 3.8, 3.5, 4.1, 4.5, 4.2, 3.9, 3.8, 3.6, 3.7, 3.9, 3.8]
+    },
+    "debt": {
+      "label": "Bruttó államadósság (GDP %)",
+      "unit": "%",
+      "target": 60.0,
+      "target_label": "Maastrichti határ (60%)",
+      "values": [76.1, 75.8, 75.4, 73.5, 74.2, 73.9, 73.6, 73.1, 73.5, 73.3, 73.4, 73.2]
+    },
+    "deficit": {
+      "label": "Költségvetési hiány (GDP %)",
+      "unit": "%",
+      "target": -3.0,
+      "target_label": "Maastrichti határ (-3,0%)",
+      "values": [-6.2, -5.8, -5.4, -4.9, -4.7, -4.5, -4.4, -4.2, -4.3, -4.2, -4.1, -4.1]
+    },
+    "eurhuf": {
+      "label": "EUR/HUF negyedéves átlag",
+      "unit": " Ft",
+      "target": null,
+      "target_label": null,
+      "values": [389, 391, 394, 405, 408, 403, 399, 397, 398, 401, 400, 399]
+    }
+  }
 }
