@@ -15,7 +15,7 @@
       "unit": "%",
       "status": "fail",
       "status_label": "Nem teljesül",
-      "source": "Eurostat / KSH (HICP)",
+      "source": "Eurostat (prc_hicp_manr) / KSH",
       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table",
       "description": "A 12 havi átlagos harmonizált infláció legfeljebb 1,5 százalékponttal haladhatja meg a 3 legalacsonyabb inflációjú uniós tagállam átlagát."
     },
@@ -29,7 +29,7 @@
       "unit": "%",
       "status": "fail",
       "status_label": "Nem teljesül",
-      "source": "Eurostat / KSH (EDP)",
+      "source": "Eurostat (gov_10dd_edpt1) / KSH",
       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
       "description": "A GDP-arányos államháztartási hiány nem haladhatja meg a 3,0%-ot (a túlzottdeficit-eljárás elkerülése érdekében)."
     },
@@ -43,7 +43,7 @@
       "unit": "%",
       "status": "fail",
       "status_label": "Nem teljesül",
-      "source": "MNB / Eurostat (Maastricht)",
+      "source": "MNB / Eurostat (gov_10dd_edpt1)",
       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
       "description": "A bruttó konszolidált államadósság nem haladhatja meg a GDP 60%-át, vagy kielégítő ütemben csökkennie kell e határ felé."
     },
@@ -57,7 +57,7 @@
       "unit": "%",
       "status": "warning",
       "status_label": "Közel a célhoz",
-      "source": "ÁKK / Eurostat (10 éves hozam)",
+      "source": "Eurostat (irt_lt_mcby_m) / ÁKK",
       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table",
       "description": "A 10 éves államkötvény-hozam legfeljebb 2,0 százalékponttal haladhatja meg a 3 legárstabilabb tagállam átlagát."
     },
@@ -85,7 +85,10 @@
       "color": "#3b82f6",
       "bg": "rgba(59, 130, 246, 0.12)",
       "target": 2.2,
-      "target_label": "Referencia (≤ 2,2%)",
+      "target_label": "Aktuális referencia (≤ 2,2%)",
+      "source": "Eurostat (prc_hicp_manr) / KSH",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table",
+      "note": "A szaggatott vonal az aktuális (3 legárstabilabb EU-tagállam átlaga + 1,5 szp.) referenciaértéket jelzi.",
       "values": [3.7, 3.8, 3.5, 4.1, 4.5, 4.2, 3.9, 3.8, 3.6, 3.7, 3.9, 3.3]
     },
     "deficit": {
@@ -96,6 +99,9 @@
       "bg": "rgba(244, 63, 94, 0.12)",
       "target": -3.0,
       "target_label": "Maastrichti határ (-3,0%)",
+      "source": "Eurostat (gov_10dd_edpt1) / KSH",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+      "note": "A maastrichti szabályok szerint a rögzített felső határ -3,0%.",
       "values": [-6.2, -5.8, -5.4, -4.9, -4.7, -4.5, -4.4, -4.2, -4.3, -4.2, -4.1, -4.7]
     },
     "debt": {
@@ -106,6 +112,9 @@
       "bg": "rgba(168, 85, 247, 0.12)",
       "target": 60.0,
       "target_label": "Maastrichti határ (60%)",
+      "source": "MNB / Eurostat (gov_10dd_edpt1)",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+      "note": "A rögzített küszöb 60% (vagy kielégítő ütemben csökkenő pálya).",
       "values": [76.1, 75.8, 75.4, 73.5, 74.2, 73.9, 73.6, 73.1, 73.5, 73.3, 73.4, 74.4]
     },
     "interest": {
@@ -115,7 +124,10 @@
       "color": "#f59e0b",
       "bg": "rgba(245, 158, 11, 0.12)",
       "target": 5.1,
-      "target_label": "Referencia (≤ 5,1%)",
+      "target_label": "Aktuális referencia (≤ 5,1%)",
+      "source": "Eurostat (irt_lt_mcby_m) / ÁKK",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table",
+      "note": "A szaggatott vonal az aktuális (3 legárstabilabb EU-tagállam átlaga + 2,0 szp.) referenciaértéket jelzi.",
       "values": [6.3, 6.6, 6.5, 6.4, 6.5, 6.7, 6.6, 6.4, 6.2, 6.0, 5.7, 5.4]
     },
     "base_rate": {
@@ -126,6 +138,9 @@
       "bg": "rgba(16, 185, 129, 0.12)",
       "target": null,
       "target_label": null,
+      "source": "Magyar Nemzeti Bank (MNB)",
+      "source_url": "https://www.mnb.hu/jegybanki-alapkamat-alakulasa",
+      "note": "Tájékoztató mutató (nem önálló maastrichti feltétel).",
       "values": [8.25, 7.0, 6.5, 6.5, 6.5, 6.5, 6.5, 6.25, 6.0, 5.75, 5.5, 5.5]
     },
     "eurhuf": {
@@ -136,6 +151,9 @@
       "bg": "rgba(6, 182, 212, 0.12)",
       "target": null,
       "target_label": null,
+      "source": "EKB / MNB hivatalos középárfolyam",
+      "source_url": "https://www.mnb.hu/arfolyamok",
+      "note": "Az ERM-II belépésig tájékoztató mutató.",
       "values": [389, 391, 394, 405, 408, 403, 399, 397, 398, 401, 400, 399]
     }
   }
