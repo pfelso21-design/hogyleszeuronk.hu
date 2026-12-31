@@ -25,8 +25,85 @@ def fetch_eurostat(dataset: str, params: dict) -> dict | None:
         return None
 
 
+def compute_strides(dims: list, sizes: list) -> dict:
+    strides = {}
+    stride = 1
+    for d, s in zip(reversed(dims), reversed(sizes)):
+        strides[d] = stride
+        stride *= s
+    return strides
+
+
+def extract_series_for_geo(payload: dict, target_geo: str = "HU") -> tuple[list[str], list[float]]:
+    """Kiolvas egy teljes valódi idősort (címkék és értékek) egy adott országhoz."""
+    if not payload or "value" not in payload or "dimension" not in payload:
+        return [], []
+
+    dims = payload["id"]
+    sizes = payload["size"]
+    values = payload["value"]
+
+    time_index = payload["dimension"].get("time", {}).get("category", {}).get("index", {})
+    if not time_index:
+        return [], []
+
+    strides = compute_strides(dims, sizes)
+    geo_index = payload["dimension"].get("geo", {}).get("category", {}).get("index", {})
+    g_idx = geo_index.get(target_geo, 0) if geo_index else 0
+    geo_stride = strides.get("geo", 0)
+    time_stride = strides.get("time", 1)
+
+    labels = []
+    series_vals = []
+    for t_label, t_idx in sorted(time_index.items(), key=lambda x: x[0]):
+        flat_idx = g_idx * geo_stride + t_idx * time_stride
+        val = values.get(str(flat_idx))
+        if val is not None:
+            labels.append(t_label)
+            series_vals.append(round(float(val), 2))
+
+    return labels, series_vals
+
+
+def extract_reference_series(payload: dict, margin: float, labels: list[str]) -> list[float | None]:
+    """Minden adott időpontra kiszámolja a 3 legalacsonyabb EU-tagállam átlaga + margin értéket."""
+    if not payload or "value" not in payload or "dimension" not in payload:
+        return []
+
+    dims = payload["id"]
+    sizes = payload["size"]
+    values = payload["value"]
+    strides = compute_strides(dims, sizes)
+
+    geo_index = payload["dimension"].get("geo", {}).get("category", {}).get("index", {})
+    time_index = payload["dimension"].get("time", {}).get("category", {}).get("index", {})
+    geo_stride = strides.get("geo", 0)
+    time_stride = strides.get("time", 1)
+
+    refs = []
+    for t_label in labels:
+        t_idx = time_index.get(t_label)
+        if t_idx is None:
+            refs.append(None)
+            continue
+        eu_vals = []
+        for country in EU_COUNTRIES:
+            g_idx = geo_index.get(country)
+            if g_idx is None:
+                continue
+            val = values.get(str(g_idx * geo_stride + t_idx * time_stride))
+            if val is not None:
+                eu_vals.append(float(val))
+        if len(eu_vals) >= 10:
+            eu_sorted = sorted(eu_vals)
+            refs.append(round(sum(eu_sorted[:3]) / 3 + margin, 2))
+        else:
+            refs.append(None)
+    return refs
+
+
 def extract_latest_by_geo(payload: dict) -> tuple[str | None, dict[str, float]]:
-    """Visszaadja a legfrissebb, elég adattal rendelkező időszak címkéjét és az országonkénti értékeket."""
+    """Visszaadja a legfrissebb, elég országadatot tartalmazó időszak címkéjét és az országonkénti értékeket."""
     if not payload or "value" not in payload or "dimension" not in payload:
         return None, {}
 
@@ -34,24 +111,14 @@ def extract_latest_by_geo(payload: dict) -> tuple[str | None, dict[str, float]]:
     sizes = payload["size"]
     values = payload["value"]
 
-    geo_dim = payload["dimension"].get("geo", {}).get("category", {})
-    time_dim = payload["dimension"].get("time", {}).get("category", {})
-
-    geo_index = geo_dim.get("index", {})
-    time_index = time_dim.get("index", {})
+    geo_index = payload["dimension"].get("geo", {}).get("category", {}).get("index", {})
+    time_index = payload["dimension"].get("time", {}).get("category", {}).get("index", {})
 
     if not geo_index or not time_index:
         return None, {}
 
-    # Időrendben csökkenő sorrendben végigmegyünk az összes időszakon
+    strides = compute_strides(dims, sizes)
     sorted_times = sorted(time_index.items(), key=lambda x: x[0], reverse=True)
-
-    # Dimenzió-szorzók kiszámítása a lapos indexhez
-    strides = {}
-    stride = 1
-    for d, s in zip(reversed(dims), reversed(sizes)):
-        strides[d] = stride
-        stride *= s
 
     for candidate_time, t_idx in sorted_times:
         result = {}
@@ -85,9 +152,9 @@ def main() -> None:
         data = json.load(f)
 
     criteria = data.get("criteria", [])
-    history = data.get("history", {})
+    history = {}
 
-    # 1. HICP infláció (prc_hicp_manr — éves ráták, havonta)
+    # 1. HICP infláció (prc_hicp_manr — éves ráták, havonta, elmúlt 24 hónap)
     hicp_payload = fetch_eurostat(
         "prc_hicp_manr",
         {
@@ -95,10 +162,11 @@ def main() -> None:
             "lang": "en",
             "coicop": "CP00",
             "unit": "RCH_A",
-            "lastTimePeriod": "15",
+            "lastTimePeriod": "24",
         },
     )
     hicp_period, hicp_values = extract_latest_by_geo(hicp_payload)
+    hicp_labels, hicp_series = extract_series_for_geo(hicp_payload, "HU")
     if hicp_period and "HU" in hicp_values:
         hu_hicp = hicp_values["HU"]
         eu_sorted = sorted(v for k, v in hicp_values.items() if k in EU_COUNTRIES)
@@ -125,13 +193,25 @@ def main() -> None:
                     "source": f"Eurostat (prc_hicp_manr, {hicp_period})",
                 },
             )
-            if "inflation" in history:
-                history["inflation"]["target"] = ref_hicp
-                history["inflation"]["target_label"] = f"Aktuális referencia (≤ {fmt_pct(ref_hicp)})"
-                history["inflation"]["source"] = f"Eurostat (prc_hicp_manr, {hicp_period})"
-            print(f"[OK] HICP ({hicp_period}): HU={hu_hicp}%, ref≤{ref_hicp}%")
+            if hicp_labels and hicp_series:
+                history["inflation"] = {
+                    "title": "Árstabilitás (HICP infláció)",
+                    "label": "HICP infláció (%)",
+                    "unit": "%",
+                    "color": "#3b82f6",
+                    "bg": "rgba(59, 130, 246, 0.12)",
+                    "target": ref_hicp,
+                    "target_values": extract_reference_series(hicp_payload, 1.5, hicp_labels),
+                    "target_label": f"Adott havi referencia (akt.: ≤ {fmt_pct(ref_hicp)})",
+                    "source": f"Eurostat (prc_hicp_manr, {hicp_labels[0]} – {hicp_labels[-1]})",
+                    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table",
+                    "note": "Valós Eurostat havi idősor. A szaggatott vonal az adott hónapra számított (3 legárstabilabb EU-tagállam átlaga + 1,5 szp.) referenciaértéket mutatja.",
+                    "labels": hicp_labels,
+                    "values": hicp_series,
+                }
+            print(f"[OK] HICP ({hicp_period}): HU={hu_hicp}%, ref≤{ref_hicp}%, pontok={len(hicp_series)}")
 
-    # 2–3. Költségvetési hiány (B9) és Bruttó államadósság (GD) — gov_10dd_edpt1
+    # 2–3. Költségvetési hiány (B9) és Bruttó államadósság (GD) — gov_10dd_edpt1 (éves)
     for cid, na_item in [("deficit", "B9"), ("debt", "GD")]:
         edp_payload = fetch_eurostat(
             "gov_10dd_edpt1",
@@ -142,21 +222,14 @@ def main() -> None:
                 "sector": "S13",
                 "unit": "PC_GDP",
                 "na_item": na_item,
-                "lastTimePeriod": "5",
+                "lastTimePeriod": "6",
             },
         )
-        period, vals = extract_latest_by_geo(edp_payload)
-        if not vals and edp_payload and "value" in edp_payload:
-            time_idx = edp_payload["dimension"]["time"]["category"]["index"]
-            sorted_t = sorted(time_idx.items(), key=lambda x: x[0])
-            for t_label, t_i in reversed(sorted_t):
-                if str(t_i) in edp_payload["value"]:
-                    vals = {"HU": float(edp_payload["value"][str(t_i)])}
-                    period = t_label
-                    break
+        edp_labels, edp_series = extract_series_for_geo(edp_payload, "HU")
+        if edp_labels and edp_series:
+            period = edp_labels[-1]
+            hu_val = round(edp_series[-1], 1)
 
-        if period and "HU" in vals:
-            hu_val = round(vals["HU"], 1)
             if cid == "deficit":
                 if hu_val >= -3.0:
                     status, label = "success", "Teljesül"
@@ -175,9 +248,21 @@ def main() -> None:
                         "source": f"Eurostat (gov_10dd_edpt1, {period})",
                     },
                 )
-                if "deficit" in history:
-                    history["deficit"]["source"] = f"Eurostat (gov_10dd_edpt1, {period})"
-                print(f"[OK] Deficit ({period}): HU={hu_val}%")
+                history["deficit"] = {
+                    "title": "Költségvetési hiány (ESA)",
+                    "label": "GDP-arányos egyenleg (%)",
+                    "unit": "%",
+                    "color": "#f43f5e",
+                    "bg": "rgba(244, 63, 94, 0.12)",
+                    "target": -3.0,
+                    "target_label": "Maastrichti határ (-3,0%)",
+                    "source": f"Eurostat (gov_10dd_edpt1, {edp_labels[0]} – {edp_labels[-1]})",
+                    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+                    "note": "Valós Eurostat éves idősor. A rögzített felső határ -3,0%.",
+                    "labels": edp_labels,
+                    "values": edp_series,
+                }
+                print(f"[OK] Deficit ({period}): HU={hu_val}%, pontok={len(edp_series)}")
             else:
                 if hu_val <= 60.0:
                     status, label = "success", "Teljesül"
@@ -196,20 +281,33 @@ def main() -> None:
                         "source": f"Eurostat (gov_10dd_edpt1, {period})",
                     },
                 )
-                if "debt" in history:
-                    history["debt"]["source"] = f"Eurostat (gov_10dd_edpt1, {period})"
-                print(f"[OK] Államadósság ({period}): HU={hu_val}%")
+                history["debt"] = {
+                    "title": "Bruttó államadósság",
+                    "label": "GDP-arányos adósság (%)",
+                    "unit": "%",
+                    "color": "#a855f7",
+                    "bg": "rgba(168, 85, 247, 0.12)",
+                    "target": 60.0,
+                    "target_label": "Maastrichti határ (60%)",
+                    "source": f"Eurostat (gov_10dd_edpt1, {edp_labels[0]} – {edp_labels[-1]})",
+                    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+                    "note": "Valós Eurostat éves idősor. A rögzített küszöb 60%.",
+                    "labels": edp_labels,
+                    "values": edp_series,
+                }
+                print(f"[OK] Államadósság ({period}): HU={hu_val}%, pontok={len(edp_series)}")
 
-    # 4. Hosszú távú kamatláb (irt_lt_mcby_m — 10 éves államkötvényhozam)
+    # 4. Hosszú távú kamatláb (irt_lt_mcby_m — 10 éves államkötvényhozam, elmúlt 24 hónap)
     irt_payload = fetch_eurostat(
         "irt_lt_mcby_m",
         {
             "format": "JSON",
             "lang": "en",
-            "lastTimePeriod": "15",
+            "lastTimePeriod": "24",
         },
     )
     irt_period, irt_values = extract_latest_by_geo(irt_payload)
+    irt_labels, irt_series = extract_series_for_geo(irt_payload, "HU")
     if irt_period and "HU" in irt_values:
         hu_irt = round(irt_values["HU"], 2)
         eu_sorted = sorted(v for k, v in irt_values.items() if k in EU_COUNTRIES)
@@ -236,11 +334,26 @@ def main() -> None:
                     "source": f"Eurostat (irt_lt_mcby_m, {irt_period})",
                 },
             )
-            if "interest" in history:
-                history["interest"]["target"] = round(ref_irt, 1)
-                history["interest"]["target_label"] = f"Aktuális referencia (≤ {fmt_pct(ref_irt, 1)})"
-                history["interest"]["source"] = f"Eurostat (irt_lt_mcby_m, {irt_period})"
-            print(f"[OK] Kamatláb ({irt_period}): HU={hu_irt}%, ref≤{ref_irt}%")
+            if irt_labels and irt_series:
+                history["interest"] = {
+                    "title": "Hosszú távú kamatláb (10 éves hozam)",
+                    "label": "10 éves hozam (%)",
+                    "unit": "%",
+                    "color": "#f59e0b",
+                    "bg": "rgba(245, 158, 11, 0.12)",
+                    "target": round(ref_irt, 1),
+                    "target_values": extract_reference_series(irt_payload, 2.0, irt_labels),
+                    "target_label": f"Adott havi referencia (akt.: ≤ {fmt_pct(ref_irt, 1)})",
+                    "source": f"Eurostat (irt_lt_mcby_m, {irt_labels[0]} – {irt_labels[-1]})",
+                    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table",
+                    "note": "Valós Eurostat havi idősor. A szaggatott vonal az adott hónapra számított (3 legárstabilabb EU-tagállam átlaga + 2,0 szp.) referenciaértéket mutatja.",
+                    "labels": irt_labels,
+                    "values": irt_series,
+                }
+            print(f"[OK] Kamatláb ({irt_period}): HU={hu_irt}%, ref≤{ref_irt}%, pontok={len(irt_series)}")
+
+    # A history-t kizárólag a valódi letöltött adatokkal írjuk felül
+    data["history"] = history
 
     # Összesítés újraszámolása
     fulfilled = sum(1 for item in criteria if item.get("status") == "success")
