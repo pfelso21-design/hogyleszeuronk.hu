@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Hogy lesz eurónk? — Maastrichti Konvergencia Barométer">
   <meta name="twitter:description" content="Magyarország konvergencia-mutatói és idősorai a hivatalos maastrichti feltételek tükrében.">
 
-  <!-- Strukturált adat Google-nek és AI-keresőknek (JSON-LD) -->
+  <!-- Strukturált adat Google-nek és AI-keresőknek (WebSite JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,10 +34,51 @@
   }
   </script>
 
+  <!-- Strukturált adat GYIK-hez (FAQPage JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Melyik 5 feltételt kell teljesíteni az euróhoz?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A maastrichti konvergenciakritériumok 5 területet vizsgálnak: az árstabilitást (HICP infláció), a költségvetési hiányt (GDP-arányosan legfeljebb 3,0%), a bruttó államadósságot (legfeljebb 60% vagy csökkenő pálya), a hosszú távú kamatlábat (10 éves államkötvény-hozam) és az árfolyam-stabilitást (legalább 2 év ERM-II tagság)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Mi az az ERM-II?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Az ERM-II (Európai Árfolyam-mechanizmus) az euró előszobája. A csatlakozni kívánó országnak legalább két évig kell ebben a rendszerben maradnia úgy, hogy a nemzeti valuta árfolyama egy rögzített középárfolyam körül szűk sávban mozog, komoly feszültség és leértékelés nélkül."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Miért nem fix szám az inflációs és kamat-célérték?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Az EUMSZ 140. cikke szerint ezeket mindig az adott időszak 3 legárstabilabb uniós tagállamának átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Honnan származnak a hogyleszeuronk.hu adatai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Az oldalon látható adatok és idősorok hivatalos, nyilvánosan elérhető statisztikai forrásokból (Eurostat, KSH, MNB, ÁKK, EKB) származnak."
+        }
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
 
   <!-- Fejléc / Hero szekció -->
@@ -97,6 +138,56 @@
 
       <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- JS generálja -->
+      </div>
+    </section>
+
+    <!-- 4. Szekció: Gyakori kérdések (GYIK / FAQ) -->
+    <section id="faq-section" class="space-y-4">
+      <div>
+        <h2 class="text-lg font-semibold text-slate-200">Gyakori kérdések az euró bevezetéséről</h2>
+        <p class="text-xs text-slate-400 mt-0.5">Rövid, tényalapú válaszok a legfontosabb fogalmakról és feltételekről</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <details class="group p-4 rounded-2xl bg-slate-900 border border-slate-800 open:border-blue-500/40 transition">
+          <summary class="text-sm font-semibold text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+            Melyik 5 feltételt kell teljesíteni az euróhoz?
+            <span class="text-blue-400 text-base leading-none group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-xs text-slate-400 leading-relaxed mt-3">
+            A maastrichti konvergenciakritériumok 5 területet vizsgálnak: az árstabilitást (HICP infláció), a költségvetési hiányt (GDP-arányosan legfeljebb 3,0%), a bruttó államadósságot (legfeljebb 60% vagy csökkenő pálya), a hosszú távú kamatlábat (10 éves államkötvény-hozam) és az árfolyam-stabilitást (legalább 2 év ERM-II tagság).
+          </p>
+        </details>
+
+        <details class="group p-4 rounded-2xl bg-slate-900 border border-slate-800 open:border-blue-500/40 transition">
+          <summary class="text-sm font-semibold text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+            Mi az az ERM-II?
+            <span class="text-blue-400 text-base leading-none group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-xs text-slate-400 leading-relaxed mt-3">
+            Az ERM-II (Európai Árfolyam-mechanizmus) az euró előszobája. A csatlakozni kívánó országnak legalább két évig kell ebben a rendszerben maradnia úgy, hogy a nemzeti valuta árfolyama egy rögzített középárfolyam körül szűk sávban mozog, komoly feszültség és leértékelés nélkül.
+          </p>
+        </details>
+
+        <details class="group p-4 rounded-2xl bg-slate-900 border border-slate-800 open:border-blue-500/40 transition">
+          <summary class="text-sm font-semibold text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+            Miért nem fix szám az inflációs és kamat-célérték?
+            <span class="text-blue-400 text-base leading-none group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-xs text-slate-400 leading-relaxed mt-3">
+            Mert az Európai Unió Működéséről Szóló Szerződés (EUMSZ 140. cikk) szerint ezeket mindig az adott időszak 3 legárstabilabb uniós tagállamának átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett.
+          </p>
+        </details>
+
+        <details class="group p-4 rounded-2xl bg-slate-900 border border-slate-800 open:border-blue-500/40 transition">
+          <summary class="text-sm font-semibold text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">
+            Honnan származnak a hogyleszeuronk.hu adatai?
+            <span class="text-blue-400 text-base leading-none group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-xs text-slate-400 leading-relaxed mt-3">
+            Az oldalon látható adatok és idősorok kizárólag hivatalos, nyilvánosan elérhető statisztikai forrásokból (Eurostat, KSH, MNB, ÁKK, EKB) származnak. A nyers adatok a hogyleszeuronk.hu/data.json címen is megtekinthetők.
+          </p>
+        </details>
       </div>
     </section>
 
