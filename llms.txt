@@ -1,0 +1,27 @@
+# Hogy lesz eurónk? — Maastrichti Konvergencia Barométer
+
+> Független, társadalmi edukációs és tájékoztató portál, amely nyilvános, hivatalos adatok alapján követi nyomon, hol tart Magyarország az euró bevezetéséhez szükséges maastrichti konvergenciakritériumok teljesítésében.
+
+## Fő oldalak és adatforrások
+- [Főoldal](https://hogyleszeuronk.hu/): Aktuális mutatók, 5 maastrichti kártya, 6 idősoros grafikon és válogatott elemzések.
+- [Nyers adatok (data.json)](https://hogyleszeuronk.hu/data.json): Automatikusan frissülő JSON fájl a magyar mutatókkal, célértékekkel és az elmúlt 3 év negyedéves idősoraival.
+- [Hírek és elemzések (news.json)](https://hogyleszeuronk.hu/news.json): Saját írások, cikkek és podcastok rövid összefoglalókkal.
+
+## Követett mutatók
+1. Árstabilitás (HICP infláció)
+2. Költségvetési hiány (GDP-arányos ESA egyenleg, ≤ 3,0%)
+3. Bruttó államadósság (GDP-arányos, ≤ 60,0% vagy kielégítő ütemben csökkenő)
+4. Hosszú távú kamatláb (10 éves államkötvény-hozam)
+5. Árfolyam-stabilitás (ERM-II tagság, legalább 2 év)
+*Kiegészítő kontextus:* MNB jegybanki alapkamat és EUR/HUF árfolyam.
+
+## Felhasznált hivatalos források
+- Eurostat (HICP, EDP, államadósság, 10 éves hozamok)
+- KSH (Központi Statisztikai Hivatal)
+- MNB (Magyar Nemzeti Bank)
+- ÁKK (Államadósság Kezelő Központ)
+- EKB (Európai Központi Bank)
+
+## Kapcsolat
+- E-mail: kapcsolat@hogyleszeuronk.hu
+- Megjegyzés: Az oldal sütimentes, kizárólag tájékoztató célú, nem minősül befektetési vagy pénzügyi tanácsadásnak.
