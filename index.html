@@ -131,7 +131,7 @@
     <section class="space-y-5">
       <div>
         <h2 class="text-lg font-semibold text-slate-200">Idősorok (elmúlt 3 év)</h2>
-        <p class="text-xs text-slate-400 mt-0.5">A maastrichti kritériumok és a legfontosabb kamat-/árfolyam-mutatók alakulása. A szaggatott vonal a célértéket jelöli.</p>
+        <p class="text-xs text-slate-400 mt-0.5">A maastrichti kritériumok és a legfontosabb kamat-/árfolyam-mutatók alakulása. Az infláció és a 10 éves hozam esetében a szaggatott vonal az aktuális referenciát jelzi.</p>
       </div>
 
       <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -365,6 +365,12 @@
         const series = history[key];
         if (!series) return;
 
+        const sourceHtml = series.source
+          ? (series.source_url
+              ? `<a href="${series.source_url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 underline decoration-slate-700 underline-offset-2 transition">${series.source} ↗</a>`
+              : `<span>${series.source}</span>`)
+          : '';
+
         const card = document.createElement('div');
         card.className = 'p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg flex flex-col gap-3';
         card.innerHTML = `
@@ -374,6 +380,10 @@
           </div>
           <div class="relative h-56 w-full">
             <canvas id="chart-${key}"></canvas>
+          </div>
+          <div class="pt-2.5 border-t border-slate-800/80 flex flex-col gap-1 text-[11px] text-slate-400">
+            ${series.note ? `<p class="leading-snug text-slate-400/90">${series.note}</p>` : ''}
+            ${sourceHtml ? `<p class="text-slate-500">Forrás: ${sourceHtml}</p>` : ''}
           </div>
         `;
         container.appendChild(card);
