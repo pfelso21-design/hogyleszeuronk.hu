@@ -1,175 +1,63 @@
-{
-  "last_updated": "2026.12.30.",
-  "summary": {
-    "fulfilled_count": 0,
-    "total_count": 5
-  },
-  "criteria": [
-    {
-      "id": "inflation",
-      "name": "Árstabilitás (HICP infláció)",
-      "target_display": "≤ 2,2%",
-      "target_value": 2.2,
-      "current_display": "3,3%",
-      "current_value": 3.3,
-      "unit": "%",
-      "status": "fail",
-      "status_label": "Nem teljesül",
-      "source": "Eurostat / KSH (HICP)",
-      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table",
-      "description": "A 12 havi átlagos harmonizált infláció legfeljebb 1,5 százalékponttal haladhatja meg a 3 legalacsonyabb inflációjú uniós tagállam átlagát."
-    },
-    {
-      "id": "deficit",
-      "name": "Költségvetési hiány (ESA)",
-      "target_display": "≤ 3,0%",
-      "target_value": 3.0,
-      "current_display": "-4,7%",
-      "current_value": -4.7,
-      "unit": "%",
-      "status": "fail",
-      "status_label": "Nem teljesül",
-      "source": "Eurostat / KSH (EDP)",
-      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
-      "description": "A GDP-arányos államháztartási hiány nem haladhatja meg a 3,0%-ot (a túlzottdeficit-eljárás elkerülése érdekében)."
-    },
-    {
-      "id": "debt",
-      "name": "Bruttó államadósság",
-      "target_display": "≤ 60,0% (vagy csökkenő)",
-      "target_value": 60.0,
-      "current_display": "74,4%",
-      "current_value": 74.4,
-      "unit": "%",
-      "status": "fail",
-      "status_label": "Nem teljesül",
-      "source": "MNB / Eurostat (Maastricht)",
-      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
-      "description": "A bruttó konszolidált államadósság nem haladhatja meg a GDP 60%-át, vagy kielégítő ütemben csökkennie kell e határ felé."
-    },
-    {
-      "id": "interest",
-      "name": "Hosszú távú kamatláb",
-      "target_display": "≤ 5,1%",
-      "target_value": 5.1,
-      "current_display": "5,4%",
-      "current_value": 5.4,
-      "unit": "%",
-      "status": "warning",
-      "status_label": "Közel a célhoz",
-      "source": "ÁKK / Eurostat (10 éves hozam)",
-      "source_url": "https://ec.europa.eu/eurostat/databrowser/view/irt_lt_mcby_m/default/table",
-      "description": "A 10 éves államkötvény-hozam legfeljebb 2,0 százalékponttal haladhatja meg a 3 legárstabilabb tagállam átlagát."
-    },
-    {
-      "id": "erm2",
-      "name": "Árfolyam-stabilitás (ERM-II)",
-      "target_display": "2 év tagság",
-      "target_value": null,
-      "current_display": "Nem tag",
-      "current_value": null,
-      "unit": "",
-      "status": "fail",
-      "status_label": "Nincs belépés",
-      "source": "EKB / MNB",
-      "source_url": "https://www.ecb.europa.eu/euro/changeover/html/index.hu.html",
-      "description": "Legalább két évig tartózkodás az ERM-II árfolyam-mechanizmusban komoly piaci feszültségek és a középárfolyam leértékelése nélkül."
-    }
-  ],
   "history": {
-    "labels": [
-      "2024 Q1",
-      "2024 Q2",
-      "2024 Q3",
-      "2024 Q4",
-      "2025 Q1",
-      "2025 Q2",
-      "2025 Q3",
-      "2025 Q4",
-      "2026 Q1",
-      "2026 Q2",
-      "2026 Q3",
-      "2026 Q4"
-    ],
+    "labels": ["2024 Q1", "2024 Q2", "2024 Q3", "2024 Q4", "2025 Q1", "2025 Q2", "2025 Q3", "2025 Q4", "2026 Q1", "2026 Q2", "2026 Q3", "2026 Q4"],
     "inflation": {
+      "title": "Árstabilitás (HICP infláció)",
       "label": "HICP infláció (%)",
       "unit": "%",
-      "target": 3.2,
-      "target_label": "Maastrichti becsült referencia (≤ 3,2%)",
-      "values": [
-        3.7,
-        3.8,
-        3.5,
-        4.1,
-        4.5,
-        4.2,
-        3.9,
-        3.8,
-        3.6,
-        3.7,
-        3.9,
-        3.8
-      ]
-    },
-    "debt": {
-      "label": "Bruttó államadósság (GDP %)",
-      "unit": "%",
-      "target": 60.0,
-      "target_label": "Maastrichti határ (60%)",
-      "values": [
-        76.1,
-        75.8,
-        75.4,
-        73.5,
-        74.2,
-        73.9,
-        73.6,
-        73.1,
-        73.5,
-        73.3,
-        73.4,
-        73.2
-      ]
+      "color": "#3b82f6",
+      "bg": "rgba(59, 130, 246, 0.12)",
+      "target": 2.2,
+      "target_label": "Referencia (≤ 2,2%)",
+      "values": [3.7, 3.8, 3.5, 4.1, 4.5, 4.2, 3.9, 3.8, 3.6, 3.7, 3.9, 3.3]
     },
     "deficit": {
-      "label": "Költségvetési hiány (GDP %)",
+      "title": "Költségvetési hiány (ESA)",
+      "label": "GDP-arányos egyenleg (%)",
       "unit": "%",
+      "color": "#f43f5e",
+      "bg": "rgba(244, 63, 94, 0.12)",
       "target": -3.0,
       "target_label": "Maastrichti határ (-3,0%)",
-      "values": [
-        -6.2,
-        -5.8,
-        -5.4,
-        -4.9,
-        -4.7,
-        -4.5,
-        -4.4,
-        -4.2,
-        -4.3,
-        -4.2,
-        -4.1,
-        -4.1
-      ]
+      "values": [-6.2, -5.8, -5.4, -4.9, -4.7, -4.5, -4.4, -4.2, -4.3, -4.2, -4.1, -4.7]
     },
-    "eurhuf": {
-      "label": "EUR/HUF negyedéves átlag",
-      "unit": " Ft",
+    "debt": {
+      "title": "Bruttó államadósság",
+      "label": "GDP-arányos adósság (%)",
+      "unit": "%",
+      "color": "#a855f7",
+      "bg": "rgba(168, 85, 247, 0.12)",
+      "target": 60.0,
+      "target_label": "Maastrichti határ (60%)",
+      "values": [76.1, 75.8, 75.4, 73.5, 74.2, 73.9, 73.6, 73.1, 73.5, 73.3, 73.4, 74.4]
+    },
+    "interest": {
+      "title": "Hosszú távú kamatláb (10 éves hozam)",
+      "label": "10 éves hozam (%)",
+      "unit": "%",
+      "color": "#f59e0b",
+      "bg": "rgba(245, 158, 11, 0.12)",
+      "target": 5.1,
+      "target_label": "Referencia (≤ 5,1%)",
+      "values": [6.3, 6.6, 6.5, 6.4, 6.5, 6.7, 6.6, 6.4, 6.2, 6.0, 5.7, 5.4]
+    },
+    "base_rate": {
+      "title": "Jegybanki alapkamat (MNB)",
+      "label": "MNB alapkamat (%)",
+      "unit": "%",
+      "color": "#10b981",
+      "bg": "rgba(16, 185, 129, 0.12)",
       "target": null,
       "target_label": null,
-      "values": [
-        389,
-        391,
-        394,
-        405,
-        408,
-        403,
-        399,
-        397,
-        398,
-        401,
-        400,
-        399
-      ]
+      "values": [8.25, 7.0, 6.5, 6.5, 6.5, 6.5, 6.5, 6.25, 6.0, 5.75, 5.5, 5.5]
+    },
+    "eurhuf": {
+      "title": "Árfolyam (EUR/HUF — ERM-II kontextus)",
+      "label": "EUR/HUF negyedéves átlag",
+      "unit": " Ft",
+      "color": "#06b6d4",
+      "bg": "rgba(6, 182, 212, 0.12)",
+      "target": null,
+      "target_label": null,
+      "values": [389, 391, 394, 405, 408, 403, 399, 397, 398, 401, 400, 399]
     }
   }
-}
