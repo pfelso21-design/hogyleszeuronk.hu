@@ -40,38 +40,121 @@
       </div>
     </section>
 
-    <!-- 2. Szekció: Interaktív idősor grafikon -->
-    <section class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-        <div>
-          <h2 class="text-lg font-semibold text-slate-100">Idősorok (elmúlt 3 év)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Válassz mutatót a trend és a célérték összehasonlításához</p>
-        </div>
-        <div id="chart-tabs" class="flex flex-wrap gap-2">
-          <!-- JS generálja a gombokat -->
-        </div>
+    <!-- 2. Szekció: Minden idősor grafikon egyszerre -->
+    <section class="space-y-5">
+      <div>
+        <h2 class="text-lg font-semibold text-slate-200">Idősorok (elmúlt 3 év)</h2>
+        <p class="text-xs text-slate-400 mt-0.5">A maastrichti kritériumok és a legfontosabb kamat-/árfolyam-mutatók alakulása. A szaggatott vonal a célértéket jelöli.</p>
       </div>
 
-      <div class="relative h-72 w-full">
-        <canvas id="trendChart"></canvas>
+      <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- JS generálja az összes grafikont -->
       </div>
-      <p id="chart-note" class="text-[11px] text-slate-500 mt-3">
-        A szaggatott vonal a vonatkozó maastrichti célértéket jelöli (ahol van fix vagy becsült határérték).
-      </p>
     </section>
 
-    <!-- Módszertani lábléc -->
-    <footer class="p-5 rounded-xl border border-slate-800 bg-slate-900/30 text-xs text-slate-400 space-y-2">
-      <p class="font-medium text-slate-300">Módszertani megjegyzés:</p>
-      <p>A maastrichti konvergenciakritériumokat az Európai Unió Működéséről Szóló Szerződés (EUMSZ) 140. cikke rögzíti. A célértékek nem kőbe vésett fix számok, hanem az uniós tagállamok legkedvezőbb adatainak mozgóátlagai alapján számítódnak.</p>
+    <!-- 3. Szekció: Friss elemzések, cikkek és podcastok (news.json) -->
+    <section id="news-section" class="space-y-5 hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-200">Hírek, elemzések és podcastok</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Saját írások és válogatott, rövid összefoglalóval ellátott külső források</p>
+        </div>
+        <div id="news-filters" class="flex flex-wrap gap-1.5">
+          <!-- JS generálja a szűrőgombokat -->
+        </div>
+      </div>
+
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS generálja -->
+      </div>
+    </section>
+
+    <!-- Módszertani, Jogi nyilatkozat és Kapcsolat lábléc -->
+    <footer class="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 text-xs text-slate-400 space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 1. Módszertan -->
+        <div class="space-y-2">
+          <p class="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">Módszertan</p>
+          <p class="leading-relaxed">
+            A maastrichti konvergenciakritériumokat az Európai Unió Működéséről Szóló Szerződés (EUMSZ) 140. cikke rögzíti. A célértékek az uniós tagállamok legkedvezőbb adatainak mozgóátlagai alapján számítódnak.
+          </p>
+        </div>
+
+        <!-- 2. Jogi nyilatkozat -->
+        <div class="space-y-2">
+          <p class="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">Jogi nyilatkozat</p>
+          <p class="leading-relaxed">
+            A <span class="text-slate-300 font-medium">hogyleszeuronk.hu</span> egy független, tájékoztató célú oldal. Az itt megjelenő adatok nyilvános forrásokból (Eurostat, KSH, MNB, EKB, ÁKK) származnak, és nem minősülnek pénzügyi, jogi vagy befektetési tanácsadásnak.
+          </p>
+          <button onclick="openLegalModal()" class="text-blue-400 hover:text-blue-300 underline underline-offset-2 cursor-pointer transition">
+            Részletes jogi nyilatkozat és adatvédelem →
+          </button>
+        </div>
+
+        <!-- 3. Kapcsolat -->
+        <div class="space-y-2">
+          <p class="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">Kapcsolattartás</p>
+          <p class="leading-relaxed">
+            Hibát találtál az adatokban, vagy ajánlanál egy jó cikket / podcastot a témában? Írj bátran!
+          </p>
+          <div class="flex flex-col gap-1.5 pt-1">
+            <a href="mailto:kapcsolat@hogyleszeuronk.hu" class="text-slate-300 hover:text-blue-400 transition flex items-center gap-1.5">
+              <span>✉</span> kapcsolat@hogyleszeuronk.hu
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-blue-400 transition flex items-center gap-1.5">
+              <span>↗</span> Facebook-közösség csatlakozás
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-slate-500">
+        <span>© 2026 hogyleszeuronk.hu — Minden jog fenntartva.</span>
+        <span>Az oldal nem használ nyomkövető sütiket (cookie-kat) és nem gyűjt személyes adatokat.</span>
+      </div>
     </footer>
 
   </main>
 
-  <script>
-    let chartInstance = null;
-    let historyData = null;
+  <!-- Részletes Jogi Nyilatkozat Modal (felugró ablak) -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-slate-100">Jogi nyilatkozat és adatvédelem</h3>
+        <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer px-2">&times;</button>
+      </div>
 
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <div>
+          <p class="font-semibold text-white mb-1">1. A weboldal célja és felelősségkizárás</p>
+          <p>A <strong>hogyleszeuronk.hu</strong> kizárólag társadalmi edukációs és tájékoztatási célokat szolgál. Az oldalon közzétett adatok, grafikonok és elemzések nyilvánosan elérhető hivatalos statisztikákra épülnek. Bár az adatok pontosságára kiemelt figyelmet fordítunk, az esetleges elírásokból, adatforrás-késésekből vagy technikai hibákból eredő károkért felelősséget nem vállalunk. A tartalom nem minősül befektetési, pénzügyi vagy jogi tanácsadásnak.</p>
+        </div>
+
+        <div>
+          <p class="font-semibold text-white mb-1">2. Külső hivatkozások és szerzői jogok</p>
+          <p>A „Hírek, elemzések és podcastok” szekcióban szereplő külső hivatkozások harmadik felek weboldalaira mutatnak. Ezen oldalak tartalmáért, pontosságáért és elérhetőségéért a hogyleszeuronk.hu nem vállal felelősséget. A hivatkozások célja a tájékozódás elősegítése; a külső cikkek és hanganyagok szerzői joga az eredeti kiadókat illeti meg.</p>
+        </div>
+
+        <div>
+          <p class="font-semibold text-white mb-1">3. Adatvédelem és sütik (GDPR)</p>
+          <p>A weboldal statikus oldalként működik, nem használ felhasználói regisztrációt, nem helyez el reklám- vagy nyomkövető sütiket (cookie-kat) a látogató eszközén, és nem gyűjt személyes adatokat. A tárhelyszolgáltatást a GitHub Pages biztosítja, amely technikai biztonsági okokból (szervernaplók) átmenetileg naplózhatja az IP-címeket a saját adatvédelmi irányelveinek megfelelően.</p>
+        </div>
+
+        <div>
+          <p class="font-semibold text-white mb-1">4. Üzemeltető és kapcsolatfelvétel</p>
+          <p>Az oldal üzemeltetőjével e-mailben a <a href="mailto:kapcsolat@hogyleszeuronk.hu" class="text-blue-400 underline">kapcsolat@hogyleszeuronk.hu</a> címen vagy a Facebook-közösségen keresztül veheted fel a kapcsolatot.</p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-end">
+        <button onclick="closeLegalModal()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium cursor-pointer transition">
+          Bezárás
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
     const statusStyles = {
       success: { border: 'border-emerald-500/30', badge: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
       warning: { border: 'border-amber-500/30', badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
@@ -130,124 +213,84 @@
       });
 
       if (data.history) {
-        historyData = data.history;
-        setupChartTabs();
-        renderChart('inflation');
+        renderAllCharts(data.history);
       }
     }
 
-    function setupChartTabs() {
-      const tabsContainer = document.getElementById('chart-tabs');
-      const tabDefs = [
-        { key: 'inflation', label: 'Infláció' },
-        { key: 'debt', label: 'Államadósság' },
-        { key: 'deficit', label: 'Hiány' },
-        { key: 'eurhuf', label: 'EUR/HUF' }
-      ];
+    function renderAllCharts(history) {
+      const container = document.getElementById('charts-grid');
+      if (!container || !history) return;
+      container.innerHTML = '';
 
-      tabsContainer.innerHTML = '';
-      tabDefs.forEach(tab => {
-        if (!historyData[tab.key]) return;
-        const btn = document.createElement('button');
-        btn.dataset.key = tab.key;
-        btn.textContent = tab.label;
-        btn.className = 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer';
-        btn.addEventListener('click', () => renderChart(tab.key));
-        tabsContainer.appendChild(btn);
-      });
-    }
+      const order = ['inflation', 'deficit', 'debt', 'interest', 'base_rate', 'eurhuf'];
 
-    function renderChart(key) {
-      const series = historyData[key];
-      if (!series) return;
+      order.forEach(key => {
+        const series = history[key];
+        if (!series) return;
 
-      document.querySelectorAll('.chart-tab').forEach(btn => {
-        const active = btn.dataset.key === key;
-        btn.className = active
-          ? 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer bg-blue-600 text-white border-blue-500'
-          : 'chart-tab px-3 py-1.5 text-xs font-medium rounded-lg border transition cursor-pointer bg-slate-800/70 text-slate-300 border-slate-700 hover:bg-slate-800';
-      });
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg flex flex-col gap-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-slate-100">${series.title || series.label}</h3>
+            ${series.target_label ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 shrink-0">${series.target_label}</span>` : ''}
+          </div>
+          <div class="relative h-56 w-full">
+            <canvas id="chart-${key}"></canvas>
+          </div>
+        `;
+        container.appendChild(card);
 
-      const datasets = [
-        {
-          label: series.label,
-          data: series.values,
-          borderColor: '#3b82f6',
-          backgroundColor: 'rgba(59, 130, 246, 0.12)',
-          borderWidth: 2.5,
-          fill: true,
-          tension: 0.3,
-          pointRadius: 3,
-          pointHoverRadius: 5,
-          pointBackgroundColor: '#3b82f6'
-        }
-      ];
-
-      if (series.target !== null && series.target !== undefined) {
-        datasets.push({
-          label: series.target_label || 'Célérték',
-          data: Array(historyData.labels.length).fill(series.target),
-          borderColor: '#f59e0b',
-          borderWidth: 2,
-          borderDash: [6, 6],
-          pointRadius: 0,
-          fill: false
-        });
-      }
-
-      const ctx = document.getElementById('trendChart').getContext('2d');
-      if (chartInstance) {
-        chartInstance.destroy();
-      }
-
-      chartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: historyData.labels,
-          datasets: datasets
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              labels: { color: '#cbd5e1', font: { size: 12 } }
-            },
-            tooltip: {
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${String(ctx.parsed.y).replace('.', ',')}${series.unit || ''}`
-              }
-            }
-          },
-          scales: {
-            x: {
-              ticks: { color: '#94a3b8', font: { size: 11 } },
-              grid: { color: 'rgba(51, 65, 85, 0.4)' }
-            },
-            y: {
-              ticks: {
-                color: '#94a3b8',
-                font: { size: 11 },
-                callback: (val) => `${String(val).replace('.', ',')}${series.unit || ''}`
-              },
-              grid: { color: 'rgba(51, 65, 85, 0.4)' }
-            }
+        const datasets = [
+          {
+            label: series.label,
+            data: series.values,
+            borderColor: series.color || '#3b82f6',
+            backgroundColor: series.bg || 'rgba(59, 130, 246, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 2.5,
+            pointHoverRadius: 5,
+            pointBackgroundColor: series.color || '#3b82f6'
           }
-        }
-      });
-    }
+        ];
 
-    fetch('data.json')
-      .then(res => {
-        if (!res.ok) throw new Error('Nem sikerült betölteni a data.json fájlt.');
-        return res.json();
-      })
-      .then(renderDashboard)
-      .catch(err => {
-        document.getElementById('criteria-grid').innerHTML =
-          `<div class="col-span-full p-5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-sm">Hiba az adatok betöltésekor: ${err.message}</div>`;
-      });
-  </script>
-</body>
-</html>
+        if (series.target !== null && series.target !== undefined) {
+          datasets.push({
+            label: series.target_label || 'Célérték',
+            data: Array(history.labels.length).fill(series.target),
+            borderColor: '#f59e0b',
+            borderWidth: 1.8,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            fill: false
+          });
+        }
+
+        const ctx = document.getElementById(`chart-${key}`).getContext('2d');
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: history.labels,
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                display: true,
+                labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${String(ctx.parsed.y).replace('.', ',')}${series.unit || ''}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 45, minRotation: 0 },
+                grid:
