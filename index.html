@@ -61,7 +61,7 @@
         "name": "Miért nem fix szám az inflációs és kamat-célérték?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Az EUMSZ 140. cikke szerint ezeket mindig az adott időszak 3 legárstabilabb uniós tagállamának átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett."
+          "text": "Az EUMSZ 140. cikke és a 13. számú jegyzőkönyv szerint ezeket mindig az EU összes tagállama közül a 3 árstabilitás szempontjából legjobban teljesítő ország átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett."
         }
       },
       {
@@ -69,7 +69,7 @@
         "name": "Honnan származnak a hogyleszeuronk.hu adatai?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Az oldalon látható adatok és idősorok hivatalos, nyilvánosan elérhető statisztikai forrásokból (Eurostat, KSH, MNB, ÁKK, EKB) származnak."
+          "text": "Az oldalon látható adatok és idősorok kizárólag hivatalos, nyilvánosan elérhető statisztikai forrásokból (Eurostat, KSH, MNB, ÁKK, EKB) származnak."
         }
       }
     ]
@@ -116,7 +116,7 @@
     <section class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-600/20 via-indigo-600/15 to-slate-900 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-lg">
       <div class="space-y-1">
         <p class="text-xs font-semibold uppercase tracking-wider text-blue-400">Beszélgessünk az euróról</p>
-        <h3 class="text-base sm:text-lg font-bold text-white">Csatlakozz a „Hogy lesz eurónk?” Facebook-csoporthoz!</h3>
+        <h3 class="text-base sm:text-lg font-bold text-white">Csatlakozz az „Eurót Magyarországnak” Facebook-csoporthoz!</h3>
         <p class="text-xs text-slate-300 leading-relaxed max-w-2xl">
           Elemzések, havi adatfrissítések, vélemények pro és kontra – politika nélkül, tényekre és számokra alapozva. Oszd meg, szerinted mikor jön el a váltás!
         </p>
@@ -127,11 +127,11 @@
       </a>
     </section>
 
-    <!-- 2. Szekció: Minden idősor grafikon egyszerre -->
+    <!-- 2. Szekció: Valós Eurostat idősor grafikonok -->
     <section class="space-y-5">
       <div>
-        <h2 class="text-lg font-semibold text-slate-200">Idősorok (elmúlt 3 év)</h2>
-        <p class="text-xs text-slate-400 mt-0.5">A maastrichti kritériumok és a legfontosabb kamat-/árfolyam-mutatók alakulása. Az infláció és a 10 éves hozam esetében a szaggatott vonal az aktuális referenciát jelzi.</p>
+        <h2 class="text-lg font-semibold text-slate-200">Idősorok (hivatalos Eurostat adatok)</h2>
+        <p class="text-xs text-slate-400 mt-0.5">A maastrichti kritériumok alakulása a közzétett legfrissebb havi és éves idősorok alapján. Az infláció és a 10 éves hozam esetében a szaggatott vonal az aktuális referenciát jelzi.</p>
       </div>
 
       <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -190,7 +190,7 @@
             <span class="text-blue-400 text-base leading-none group-open:rotate-45 transition">+</span>
           </summary>
           <p class="text-xs text-slate-400 leading-relaxed mt-3">
-            Mert az Európai Unió Működéséről Szóló Szerződés (EUMSZ 140. cikk) szerint ezeket mindig az adott időszak 3 legárstabilabb uniós tagállamának átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett.
+            Mert az Európai Unió Működéséről Szóló Szerződés (EUMSZ 140. cikk) és a 13. számú jegyzőkönyv szerint ezeket mindig az EU 3 árstabilitás szempontjából legjobban teljesítő tagállamának átlagához viszonyítják: az inflációnál legfeljebb +1,5 százalékpont, a 10 éves államkötvény-hozamnál pedig legfeljebb +2,0 százalékpont eltérés engedélyezett.
           </p>
         </details>
 
@@ -213,7 +213,12 @@
         <div class="space-y-2">
           <p class="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">Módszertan</p>
           <p class="leading-relaxed">
-            A maastrichti konvergenciakritériumokat az Európai Unió Működéséről Szóló Szerződés (EUMSZ) 140. cikke rögzíti. A célértékek az uniós tagállamok legkedvezőbb adatainak mozgóátlagai alapján számítódnak.
+            A maastrichti konvergenciakritériumokat az EUMSZ 140. cikke és a
+            <a href="https://eur-lex.europa.eu/legal-content/HU/TXT/?uri=CELEX:12016E/PRO/13" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline underline-offset-2 transition">13. számú jegyzőkönyv (1. és 4. cikk) ↗</a>
+            rögzíti. Az inflációs (+1,5 szp.) és a kamatláb-referenciaérték (+2,0 szp.) számításába az EU <strong>összes (27) tagállama</strong> beleszámít — nem csak az eurózóna-tagok —, a 3 árstabilitás szempontjából legjobban teljesítő tagállam átlagát véve (a kiugró értékek esetleges kiszűrésével).
+          </p>
+          <p class="leading-relaxed">
+            <a href="https://www.ecb.europa.eu/euro/changeover/html/index.hu.html" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 underline underline-offset-2 transition">EKB – Konvergenciakritériumok ↗</a>
           </p>
         </div>
 
@@ -239,7 +244,7 @@
               <span>✉</span> kapcsolat@hogyleszeuronk.hu
             </a>
             <a href="https://www.facebook.com/groups/824960396871454" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 font-medium transition flex items-center gap-1.5">
-              <span>↗</span> Facebook-csoport csatlakozás
+              <span>↗</span> „Eurót Magyarországnak” Facebook-csoport
             </a>
           </div>
         </div>
@@ -279,7 +284,7 @@
 
         <div>
           <p class="font-semibold text-white mb-1">4. Üzemeltető és kapcsolatfelvétel</p>
-          <p>Az oldal üzemeltetőjével e-mailben a <a href="mailto:kapcsolat@hogyleszeuronk.hu" class="text-blue-400 underline">kapcsolat@hogyleszeuronk.hu</a> címen vagy a Facebook-közösségen keresztül veheted fel a kapcsolatot.</p>
+          <p>Az oldal üzemeltetőjével e-mailben a <a href="mailto:kapcsolat@hogyleszeuronk.hu" class="text-blue-400 underline">kapcsolat@hogyleszeuronk.hu</a> címen vagy az <a href="https://www.facebook.com/groups/824960396871454" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">Eurót Magyarországnak</a> Facebook-csoporton keresztül veheted fel a kapcsolatot.</p>
         </div>
       </div>
 
@@ -365,6 +370,8 @@
         const series = history[key];
         if (!series) return;
 
+        const chartLabels = series.labels || history.labels || [];
+
         const sourceHtml = series.source
           ? (series.source_url
               ? `<a href="${series.source_url}" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 underline decoration-slate-700 underline-offset-2 transition">${series.source} ↗</a>`
@@ -406,7 +413,7 @@
         if (series.target !== null && series.target !== undefined) {
           datasets.push({
             label: series.target_label || 'Célérték',
-            data: Array(history.labels.length).fill(series.target),
+            data: Array(chartLabels.length).fill(series.target),
             borderColor: '#f59e0b',
             borderWidth: 1.8,
             borderDash: [5, 5],
@@ -419,7 +426,7 @@
         new Chart(ctx, {
           type: 'line',
           data: {
-            labels: history.labels,
+            labels: chartLabels,
             datasets: datasets
           },
           options: {
