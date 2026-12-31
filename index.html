@@ -293,4 +293,132 @@
             scales: {
               x: {
                 ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 45, minRotation: 0 },
-                grid:
+                grid: { color: 'rgba(51, 65, 85, 0.35)' }
+              },
+              y: {
+                ticks: {
+                  color: '#94a3b8',
+                  font: { size: 10 },
+                  callback: (val) => `${String(val).replace('.', ',')}${series.unit || ''}`
+                },
+                grid: { color: 'rgba(51, 65, 85, 0.35)' }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    // --- Hírek és elemzések (news.json) ---
+    let allNews = [];
+    const typeColors = {
+      'Saját': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+      'Cikk': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      'Podcast': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+      'Videó': 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+    };
+
+    function renderNews(filterType = 'Összes') {
+      const grid = document.getElementById('news-grid');
+      if (!grid) return;
+
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        const active = btn.dataset.type === filterType;
+        btn.className = active
+          ? 'news-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer bg-blue-600 text-white border-blue-500'
+          : 'news-filter-btn px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer bg-slate-800/70 text-slate-300 border-slate-700 hover:bg-slate-800';
+      });
+
+      const items = filterType === 'Összes'
+        ? allNews
+        : allNews.filter(item => item.type === filterType);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-4 rounded-xl border border-slate-800 bg-slate-900/40 text-xs text-slate-400">Ebben a kategóriában még nincs bejegyzés.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const badgeStyle = typeColors[item.type] || 'bg-slate-700/40 text-slate-300 border-slate-600';
+        const formattedDate = item.date ? item.date.replace(/-/g, '.') + '.' : '';
+        return `
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+             class="group p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2 py-0.5 rounded-full border font-medium ${badgeStyle}">${item.type}</span>
+                <span class="text-slate-500">${formattedDate}</span>
+              </div>
+              <h3 class="text-sm font-semibold text-slate-100 group-hover:text-blue-400 transition leading-snug">
+                ${item.title}
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-500">
+              <span>${item.source || ''}</span>
+              <span class="text-blue-400 group-hover:translate-x-0.5 transition">Megnyitás ↗</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function setupNewsFilters() {
+      const container = document.getElementById('news-filters');
+      if (!container) return;
+      const types = ['Összes', 'Saját', 'Cikk', 'Podcast', 'Videó'];
+      container.innerHTML = types.map(t =>
+        `<button class="news-filter-btn" data-type="${t}">${t}</button>`
+      ).join('');
+      container.querySelectorAll('.news-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderNews(btn.dataset.type));
+      });
+    }
+
+    // --- Jogi nyilatkozat felugró ablak vezérlése ---
+    function openLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeLegalModal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('legal-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+
+    // --- Adatok betöltése ---
+    fetch('data.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Nem sikerült betölteni a data.json fájlt.');
+        return res.json();
+      })
+      .then(renderDashboard)
+      .catch(err => {
+        document.getElementById('criteria-grid').innerHTML =
+          `<div class="col-span-full p-5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300 text-sm">Hiba az adatok betöltésekor: ${err.message}</div>`;
+      });
+
+    fetch('news.json')
+      .then(res => {
+        if (!res.ok) throw new Error('news.json nem található');
+        return res.json();
+      })
+      .then(items => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        allNews = items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        document.getElementById('news-section')?.classList.remove('hidden');
+        setupNewsFilters();
+        renderNews('Összes');
+      })
+      .catch(() => {
+        // Ha még nincs news.json, a szekció rejtve marad
+      });
+  </script>
+</body>
+</html>
