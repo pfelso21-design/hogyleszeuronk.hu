@@ -413,7 +413,7 @@
         if (series.target !== null && series.target !== undefined) {
           datasets.push({
             label: series.target_label || 'Célérték',
-            data: Array(chartLabels.length).fill(series.target),
+            data: series.target_values || Array(chartLabels.length).fill(series.target),
             borderColor: '#f59e0b',
             borderWidth: 1.8,
             borderDash: [5, 5],
